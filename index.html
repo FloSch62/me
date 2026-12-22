@@ -3,20 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Florian Schwarz</title>
+    <title>FloSch, aka Florian Schwarz</title>
     <meta
       name="description"
-      content="FloSch, aka Florian Schwarz: network automation engineer at Nokia, maintainer in the srl-labs and eda-labs open-source ecosystems, creator of Kubus."
+      content="FloSch, aka Florian Schwarz. I automate data-center networks at Nokia and I'm an active maintainer of containerlab and clabernetes."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://flosch.me/" />
+    <meta property="og:title" content="FloSch, aka Florian Schwarz" />
+    <meta property="og:description" content="Network automation at Nokia. Active maintainer of containerlab and clabernetes." />
+    <meta property="og:image" content="https://flosch.me/avatar.jpg" />
     <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
+    <script>
+      // Before the first paint, so the page never flashes in the wrong theme.
+      ;(function () {
+        var stored = localStorage.getItem('theme')
+        var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
     <style>
       html {
-        background-color: #fafafa;
+        background-color: #fbfcfc;
       }
-      @media (prefers-color-scheme: dark) {
-        html {
-          background-color: #1b1b1f;
-        }
+      html[data-theme='dark'] {
+        background-color: #161a1a;
       }
     </style>
   </head>

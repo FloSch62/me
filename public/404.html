@@ -8,23 +8,23 @@
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #fafafa;
+        --bg: #fbfcfc;
         --paper: #ffffff;
-        --border: rgba(0, 0, 0, 0.08);
-        --text: #1c1c21;
-        --muted: #6e6e78;
-        --accent: #0d9488;
-        --link: #3b66f5;
+        --border: #dde2e5;
+        --text: #10151a;
+        --muted: #55606a;
+        --accent: #1a7a43;
+        --link: #1553e0;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #1b1b1f;
-          --paper: #232328;
-          --border: rgba(255, 255, 255, 0.08);
-          --text: #e6e6ea;
-          --muted: #9d9da7;
-          --accent: #2dd4bf;
-          --link: #6e8bfb;
+          --bg: #161a1a;
+          --paper: #0c0f0f;
+          --border: #363e3d;
+          --text: #e6eae7;
+          --muted: #a3adaa;
+          --accent: #4fd183;
+          --link: #ff7d68;
         }
       }
       body {
@@ -40,23 +40,13 @@
       main {
         background: var(--paper);
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-radius: 8px;
         padding: 24px 28px;
         margin: 16px;
         max-width: 560px;
         width: 100%;
         font-size: 13px;
         line-height: 1.9;
-      }
-      .dots {
-        display: flex;
-        gap: 6px;
-        margin-bottom: 14px;
-      }
-      .dots span {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
       }
       .prompt {
         color: var(--accent);
@@ -76,11 +66,6 @@
   </head>
   <body>
     <main>
-      <div class="dots">
-        <span style="background: #f87171"></span>
-        <span style="background: #e7b341"></span>
-        <span style="background: #4ade80"></span>
-      </div>
       <pre><span class="prompt">$ </span>traceroute to-this-page
 <span class="muted"> 1  gateway      0.412 ms
  2  spine-1      0.980 ms
