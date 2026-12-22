@@ -1,240 +1,237 @@
-import type { SvgIconComponent } from '@mui/icons-material'
-import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined'
-import ApiOutlinedIcon from '@mui/icons-material/ApiOutlined'
-import CableOutlinedIcon from '@mui/icons-material/CableOutlined'
-import ChecklistOutlinedIcon from '@mui/icons-material/ChecklistOutlined'
-import DesktopWindowsOutlinedIcon from '@mui/icons-material/DesktopWindowsOutlined'
-import DnsOutlinedIcon from '@mui/icons-material/DnsOutlined'
-import EditNoteOutlinedIcon from '@mui/icons-material/EditNoteOutlined'
-import ExtensionOutlinedIcon from '@mui/icons-material/ExtensionOutlined'
-import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined'
-import HubOutlinedIcon from '@mui/icons-material/HubOutlined'
-import LanOutlinedIcon from '@mui/icons-material/LanOutlined'
-import ManageSearchOutlinedIcon from '@mui/icons-material/ManageSearchOutlined'
-import MonitorHeartOutlinedIcon from '@mui/icons-material/MonitorHeartOutlined'
-import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined'
-import SportsEsportsOutlinedIcon from '@mui/icons-material/SportsEsportsOutlined'
-import StorageOutlinedIcon from '@mui/icons-material/StorageOutlined'
-import TerminalOutlinedIcon from '@mui/icons-material/TerminalOutlined'
-import WidgetsOutlinedIcon from '@mui/icons-material/WidgetsOutlined'
+import clabDark from '../assets/shots/clab-dark.webp'
+import clabLight from '../assets/shots/clab-light.webp'
+import kubusDark from '../assets/shots/kubus-dark.webp'
+import kubusLight from '../assets/shots/kubus-light.webp'
+import muxusDark from '../assets/shots/muxus-dark.webp'
+import muxusLight from '../assets/shots/muxus-light.webp'
+
+export type OrgId = 'srl-labs' | 'clabernetes' | 'eda-labs' | 'FloSch62'
+
+export interface Shot {
+  light: string
+  dark: string
+  width: number
+  height: number
+  alt: string
+}
 
 export interface Project {
   name: string
+  org: OrgId
   description: string
-  story?: string
-  role: 'Maintainer' | 'Lead developer' | 'Creator'
-  href: string
   language: string
-  icon: SvgIconComponent
-  featured?: boolean
+  /** Website or docs, when there is something better to open than the repo. */
+  site?: string
 }
 
-export const srlLabsProjects: Project[] = [
+export interface Org {
+  id: OrgId
+  intro: string
+}
+
+export const orgs: Org[] = [
   {
-    name: 'containerlab',
-    description:
-      'Deploy container-based networking labs from declarative topology files. The flagship of the srl-labs ecosystem.',
-    story: 'Racks and cables became a YAML file. Labs went from days to seconds.',
-    role: 'Maintainer',
-    href: 'https://github.com/srl-labs/containerlab',
-    language: 'Go',
-    icon: LanOutlinedIcon,
+    id: 'srl-labs',
+    intro:
+      'Home of containerlab and the tools around it. I am an active maintainer.',
   },
   {
-    name: 'vscode-containerlab',
-    description:
-      'The official Containerlab extension for VS Code: deploy, visualize and manage labs straight from the editor.',
-    story: 'Redeploying a lab should not mean leaving the editor.',
-    role: 'Lead developer',
-    href: 'https://github.com/srl-labs/vscode-containerlab',
-    language: 'TypeScript',
-    icon: ExtensionOutlinedIcon,
+    id: 'clabernetes',
+    intro: 'containerlab on Kubernetes. I am an active maintainer here too.',
+  },
+  {
+    id: 'eda-labs',
+    intro:
+      'The open side of Nokia EDA, our automation platform for data-center fabrics. My part is editor tooling, connectors and labs.',
+  },
+  {
+    id: 'FloSch62',
+    intro: 'My own repos.',
+  },
+]
+
+export const shots = {
+  clab: {
+    light: clabLight,
+    dark: clabDark,
+    width: 1800,
+    height: 1125,
+    alt: 'The containerlab topology editor: two spines, four leaves and four clients, with the YAML file next to the drawing',
+  },
+  muxus: {
+    light: muxusLight,
+    dark: muxusDark,
+    width: 1800,
+    height: 1116,
+    alt: 'Muxus with a host tree on the left and three terminal panes on one server',
+  },
+  kubus: {
+    light: kubusLight,
+    dark: kubusDark,
+    width: 1800,
+    height: 1118,
+    alt: 'Kubus network metrics: cluster traffic over time, the busiest pods and the links between them',
+  },
+} satisfies Record<string, Shot>
+
+export const projects: Project[] = [
+  {
+    name: 'containerlab',
+    org: 'srl-labs',
+    description: 'Container-based networking labs, described in a topology file.',
+    language: 'Go',
+    site: 'https://containerlab.dev',
   },
   {
     name: 'containerlab-app',
-    description: 'Containerlab as a desktop app for Windows, macOS and Linux.',
-    story: 'For everyone who prefers clicking to typing. No judgement.',
-    role: 'Creator',
-    href: 'https://github.com/srl-labs/containerlab-app',
+    org: 'srl-labs',
+    description: 'The containerlab UI for VS Code, the browser and the desktop, from one codebase.',
     language: 'TypeScript',
-    icon: DesktopWindowsOutlinedIcon,
-  },
-  {
-    name: 'clab-ui',
-    description:
-      'Shared React UI and topology editing engine behind vscode-containerlab and containerlab-app.',
-    story: 'Build the editor once, ship it in every containerlab frontend.',
-    role: 'Lead developer',
-    href: 'https://github.com/srl-labs/clab-ui',
-    language: 'TypeScript',
-    icon: WidgetsOutlinedIcon,
+    site: 'https://containerlab.app',
   },
   {
     name: 'clab-api-server',
-    description: 'REST API server for driving containerlab remotely.',
-    story: 'Labs you can start from anywhere, not just your own shell.',
-    role: 'Lead developer',
-    href: 'https://github.com/srl-labs/clab-api-server',
+    org: 'srl-labs',
+    description: 'REST API for running containerlab on a remote machine.',
     language: 'Go',
-    icon: ApiOutlinedIcon,
+    site: 'https://srl-labs.github.io/clab-api-server/',
   },
   {
     name: 'clab-io-draw',
-    description: 'Convert containerlab topologies into draw.io diagrams, and back.',
-    story: 'Drawing topology diagrams by hand gets old fast.',
-    role: 'Lead developer',
-    href: 'https://github.com/srl-labs/clab-io-draw',
+    org: 'srl-labs',
+    description: 'Turns containerlab topologies into draw.io diagrams, and back.',
     language: 'Python',
-    icon: AccountTreeOutlinedIcon,
   },
   {
     name: 'wsl-containerlab',
-    description: 'A ready-to-use WSL distribution for network labbing on Windows.',
-    story: 'Windows laptop, Linux labs. No dual boot required.',
-    role: 'Maintainer',
-    href: 'https://github.com/srl-labs/wsl-containerlab',
+    org: 'srl-labs',
+    description: 'A WSL distribution with containerlab ready to go, for Windows laptops.',
     language: 'Shell',
-    icon: TerminalOutlinedIcon,
   },
-]
-
-export const edaLabsProjects: Project[] = [
+  {
+    name: 'clabernetes',
+    org: 'clabernetes',
+    description: 'Kubernetes controller that deploys containerlab topologies into a cluster.',
+    language: 'Go',
+    site: 'https://c9s.run',
+  },
   {
     name: 'vscode-eda',
-    description: 'The EDA extension for VS Code: browse, edit and apply intent-based resources from the editor.',
-    story: 'The fabric is code, so it should live where code lives.',
-    role: 'Lead developer',
-    href: 'https://github.com/eda-labs/vscode-eda',
+    org: 'eda-labs',
+    description: 'Browse, edit and apply EDA resources from VS Code.',
     language: 'TypeScript',
-    icon: ExtensionOutlinedIcon,
+  },
+  {
+    name: 'cable-map',
+    org: 'eda-labs',
+    description: 'EDA app that shows how the fabric is cabled, with front panels and cable tables.',
+    language: 'TypeScript',
   },
   {
     name: 'clab-connector',
-    description: 'Bring Containerlab topologies straight into Nokia EDA.',
-    story: 'Two tools I use daily. They had to meet eventually.',
-    role: 'Lead developer',
-    href: 'https://github.com/eda-labs/clab-connector',
+    org: 'eda-labs',
+    description: 'Brings a running containerlab topology into EDA.',
     language: 'Python',
-    icon: CableOutlinedIcon,
-  },
-  {
-    name: 'eda-telemetry-lab',
-    description: 'Modern streaming telemetry for your data center, ready to run.',
-    story: 'A live dashboard convinces faster than any slide deck.',
-    role: 'Maintainer',
-    href: 'https://github.com/eda-labs/eda-telemetry-lab',
-    language: 'Shell',
-    icon: MonitorHeartOutlinedIcon,
-  },
-  {
-    name: 'wsl-eda',
-    description: 'A ready-to-use WSL distribution for running Nokia EDA on Windows.',
-    story: 'The wsl-containerlab trick, applied to a whole platform.',
-    role: 'Maintainer',
-    href: 'https://github.com/eda-labs/wsl-eda',
-    language: 'Shell',
-    icon: TerminalOutlinedIcon,
-  },
-  {
-    name: 'eda-netbox-lab',
-    description: 'Integration lab wiring NetBox as source of truth into Nokia EDA.',
-    story: 'If NetBox is the source of truth, prove it end to end.',
-    role: 'Creator',
-    href: 'https://github.com/eda-labs/eda-netbox-lab',
-    language: 'Python',
-    icon: StorageOutlinedIcon,
   },
   {
     name: 'topo-builder',
-    description: 'Graphically create NetworkTopology workflows for Nokia EDA.',
-    story: 'Complex fabric intent is easier to build when you can see it.',
-    role: 'Maintainer',
-    href: 'https://github.com/eda-labs/topo-builder',
+    org: 'eda-labs',
+    description: 'Draw a fabric, get the EDA NetworkTopology for it.',
     language: 'TypeScript',
-    icon: AccountTreeOutlinedIcon,
+    site: 'https://topobuilder.x.eda.dev/',
   },
-]
-
-export const ownProjects: Project[] = [
+  {
+    name: 'eda-telemetry-lab',
+    org: 'eda-labs',
+    description: 'A streaming telemetry lab with dashboards, ready to run.',
+    language: 'Python',
+  },
+  {
+    name: 'eda-netbox-lab',
+    org: 'eda-labs',
+    description: 'EDA with NetBox as the source of truth, wired up end to end.',
+    language: 'Python',
+  },
+  {
+    name: 'wsl-eda',
+    org: 'eda-labs',
+    description: 'A WSL distribution for running EDA on Windows.',
+    language: 'Shell',
+  },
+  {
+    name: 'muxus',
+    org: 'FloSch62',
+    description: 'Terminal manager for SSH, SFTP, Telnet, serial, RDP and VNC.',
+    language: 'TypeScript',
+    site: 'https://muxus.app/',
+  },
   {
     name: 'Kubus',
-    description:
-      'A free, open-source multi-cluster Kubernetes GUI for Windows, macOS and Linux. Browse every resource across all your clusters at once, stream logs, open shells, forward ports, watch metrics and manage Helm.',
-    story: 'I wanted every cluster in one window. It did not exist, so I built it.',
-    role: 'Creator',
-    href: 'https://github.com/FloSch62/Kubus',
+    org: 'FloSch62',
+    description: 'Kubernetes GUI that shows all your clusters in one window.',
     language: 'TypeScript',
-    icon: HubOutlinedIcon,
-    featured: true,
+    site: 'https://kubus-app.dev/',
   },
   {
     name: 'recall',
-    description:
-      'Turn markdown files into study decks in the browser: spaced repetition, quizzes and a quest mode for learning.',
-    story: 'My notes were piling up. Now they quiz me back.',
-    role: 'Creator',
-    href: 'https://github.com/FloSch62/recall',
+    org: 'FloSch62',
+    description: 'Turns markdown files into study decks with spaced repetition.',
     language: 'TypeScript',
-    icon: SchoolOutlinedIcon,
-    featured: true,
-  },
-  {
-    name: 'srl-games',
-    description: 'Can SR Linux run DOOM? Yes. DOOM and Snake, running on a router near you.',
-    story: 'The question was never if a router can run DOOM, only when.',
-    role: 'Creator',
-    href: 'https://github.com/FloSch62/srl-games',
-    language: 'Go',
-    icon: SportsEsportsOutlinedIcon,
-  },
-  {
-    name: 'clab-mcp-server',
-    description: 'Model Context Protocol server for containerlab, written in Go.',
-    story: 'Every good tool grows an API eventually. This one speaks MCP.',
-    role: 'Creator',
-    href: 'https://github.com/FloSch62/clab-mcp-server',
-    language: 'Go',
-    icon: DnsOutlinedIcon,
-  },
-  {
-    name: 'eda-embeddingsearch',
-    description: 'Turn plain-English questions into EQL queries for SR Linux and SR OS via embedding search.',
-    story: 'Nobody remembers query syntax. Asking in plain English works.',
-    role: 'Creator',
-    href: 'https://github.com/FloSch62/eda-embeddingsearch',
-    language: 'Go',
-    icon: ManageSearchOutlinedIcon,
-  },
-  {
-    name: 'go-test2html',
-    description: 'Converts go test JSON output into beautiful HTML reports.',
-    story: 'CI logs are written for machines. Humans deserve HTML.',
-    role: 'Creator',
-    href: 'https://github.com/FloSch62/go-test2html',
-    language: 'JavaScript',
-    icon: ChecklistOutlinedIcon,
+    site: 'https://flosch62.github.io/recall/',
   },
   {
     name: 'mkdocs-editor',
-    description: 'Client-side WYSIWYG editor for MkDocs Material and Zensical markdown.',
-    story: 'Docs get written when writing them is the easy part.',
-    role: 'Creator',
-    href: 'https://github.com/FloSch62/mkdocs-editor',
+    org: 'FloSch62',
+    description: 'Visual editor for MkDocs Material and Zensical pages, all client-side.',
     language: 'TypeScript',
-    icon: EditNoteOutlinedIcon,
   },
   {
     name: 'srsim-hw-schema',
-    description: 'Generates and validates SR-SIM supported-hardware schemas from Nokia hardware appendices.',
-    story: 'Hardware support lived in PDF appendices. Schemas beat PDFs.',
-    role: 'Creator',
-    href: 'https://github.com/FloSch62/srsim-hw-schema',
+    org: 'FloSch62',
+    description: 'Hardware schemas for SR-SIM, generated from the Nokia appendices.',
     language: 'TypeScript',
-    icon: FactCheckOutlinedIcon,
+    site: 'https://flosch62.github.io/srsim-hw-schema/',
   },
+  {
+    name: 'clab-mcp-server',
+    org: 'FloSch62',
+    description: 'MCP server for containerlab.',
+    language: 'Go',
+  },
+  {
+    name: 'eda-embeddingsearch',
+    org: 'FloSch62',
+    description: 'Ask in plain English, get an EDA query back.',
+    language: 'Go',
+  },
+  {
+    name: 'go-test2html',
+    org: 'FloSch62',
+    description: 'Readable HTML reports from go test output.',
+    language: 'JavaScript',
+  },
+]
+
+export const repoUrl = (p: Project) => `https://github.com/${p.org}/${p.name}`
+
+export interface Station {
+  year: string
+  what: string
+}
+
+export const career: Station[] = [
+  { year: '2004', what: 'Electronics technician apprenticeship at an automotive supplier' },
+  { year: '2008', what: 'Maintenance technician for industrial robots and PLC lines' },
+  { year: '2011', what: 'State-certified engineer, then software developer in intralogistics' },
+  { year: '2013', what: 'Dual student at Alcatel-Lucent' },
+  { year: '2016', what: 'Alcatel-Lucent becomes Nokia, IP integration' },
+  { year: '2017', what: 'SDN integration with Nuage' },
+  { year: '2021', what: 'Network automation for data-center fabrics' },
+  { year: 'now', what: 'Maintaining containerlab and clabernetes, building tools for Nokia EDA' },
 ]
 
 export const links = {
   github: 'https://github.com/FloSch62',
   linkedin: 'https://www.linkedin.com/in/florian-schwarz-812a34145/',
+  source: 'https://github.com/FloSch62/me',
 }
